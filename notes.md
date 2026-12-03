@@ -11,3 +11,5 @@
 
 ## Hoisting
 playground.js:2 Uncaught ReferenceError: Cannot access 'isPass' before initialization
+## this section
+An arrow function does not have its own (this.) It inherits this from its surrounding scope so (this.label) does not refer to the broken object. A short method should be used instead so that this refers to the object.
