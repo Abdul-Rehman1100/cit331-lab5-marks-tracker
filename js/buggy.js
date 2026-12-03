@@ -10,7 +10,7 @@ function sortNumbers(numbers) {
 
 // Bug 3
 function isPass(percentage) {
-    return percentage > 50;
+    return percentage >= 50;
 }
 
 // Bug 4
