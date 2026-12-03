@@ -261,6 +261,82 @@ form.addEventListener("submit", (event) => {
 });
 
 // ===== TASK 6: storage and data tools go below this line =====
+// ---------- Remove, clear, export and import ----------
+
+// Remove record.
+body.addEventListener("click", (event) => {
+
+    const button = event.target.closest(".remove");
+
+    if (!button) return;
+
+    const id = Number(button.dataset.id);
+
+    records = records.filter(r => r.id !== id);
+
+    saveRecords(records);
+
+    render();
+});
+
+const jsonBox = document.querySelector("#json-box");
+
+const dataMessage = document.querySelector("#data-message");
+
+// Export JSON.
+document.querySelector("#export-json")
+    .addEventListener("click", () => {
+
+        jsonBox.value = JSON.stringify(records, null, 2);
+
+        dataMessage.textContent =
+            `Exported ${records.length} records.`;
+    });
+
+// Import JSON.
+document.querySelector("#import-json")
+    .addEventListener("click", () => {
+
+        const result = parseImport(jsonBox.value);
+
+        dataMessage.textContent = result.message;
+
+        if (!result.ok) return;
+
+        records = result.records;
+
+        saveRecords(records);
+
+        render();
+    });
+
+// Reset sample data.
+document.querySelector("#reset-sample")
+    .addEventListener("click", () => {
+
+        records = [...sampleData];
+
+        saveRecords(records);
+
+        render();
+
+        dataMessage.textContent = "Sample data loaded.";
+    });
+
+// Clear everything.
+document.querySelector("#clear-all")
+    .addEventListener("click", () => {
+
+        if (!confirm("Delete all records?")) return;
+
+        records = [];
+
+        saveRecords(records);
+
+        render();
+
+        dataMessage.textContent = "All records deleted.";
+    });
 
 
 render();
