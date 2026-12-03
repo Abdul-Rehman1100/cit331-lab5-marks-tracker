@@ -42,27 +42,36 @@ function removeId(list, id) {
 
 // Bug 7
 function cheapNames(items) {
-    return items.filter(i => i.price < 100)
-        .forEach(i => i.name);
+
+    return items
+        .filter(i => i.price < 100)
+        .map(i => i.name);
 }
 
 // Bug 8
 function withMarks(record, marks) {
-    const copy = record;
 
-    copy.obtained = marks;
-
-    return copy;
+    return {
+        ...record,
+        obtained: marks
+    };
 }
-
 // Bug 9
 function parseOrEmpty(text) {
-    return JSON.parse(text);
+
+    try {
+
+        return JSON.parse(text);
+
+    } catch (error) {
+
+        return [];
+    }
 }
 
 // Bug 10
 function isCourseCode(code) {
-    return /[A-Z]{3}\d{3}/.test(code);
+    return /^[A-Z]{3}\d{3}$/.test(code);
 }
 
 // ---------------- Tests: do not edit below this line ----------------
