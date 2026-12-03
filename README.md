@@ -18,3 +18,6 @@ HTML5, CSS3 and JavaScript. No frameworks.
 ## Author
  
 Abdul-Rehman, Roll No. 24l-0005
+
+live site repo: https://github.com/Abdul-Rehman1100/cit331-lab5-marks-tracker.git
+live site github pages: https://abdul-rehman1100.github.io/cit331-lab5-marks-tracker/
