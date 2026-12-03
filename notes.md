@@ -7,4 +7,4 @@
 | C3 | 1 | 1 |
 | C4 | flase | true |
 | C5 | true | false |
-| Order of D1 to D5 | ... | ... |
+| Order of D1 to D5 | D1, D2, D3, D4, D5 | D1, D2, D3, D5, D4 |
