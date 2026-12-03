@@ -39,3 +39,17 @@ JSON.stringify converts an object or array into text so it can be saved. JSON.pa
 ## Validation
 
 The ^ and $ symbols are important because they make sure the complete course code matches the required pattern. Without these anchors, JavaScript can accept a valid pattern even when extra characters are present before or after it.
+
+## Storage and security
+
+1. Why did the hostile record not appear?
+
+The hostile record did not appear because it failed the validation checks when the application loaded the saved data. Only valid records were accepted.
+
+2. Which two defences protected you?
+
+The first defence was validating saved records before using them. The second defence was using textContent instead of innerHTML so that user input was displayed as text instead of being executed as HTML.
+
+3. Why is validating on the client alone never enough?
+
+Client-side validation can be bypassed or modified by users. A real application must also validate information on the server before trusting or saving it.
