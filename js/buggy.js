@@ -1,11 +1,11 @@
 // buggy.js: ten functions, each with ONE bug.
 
 // Bug 1
-const double = (n) => { n * 2 };
+const double = (n) => n * 2;
 
 // Bug 2
 function sortNumbers(numbers) {
-    return [...numbers].sort();
+    return [...numbers].sort((a, b) => a - b);
 }
 
 // Bug 3
