@@ -27,12 +27,17 @@ function total(numbers) {
 
 // Bug 5
 function average(numbers) {
-    return numbers.reduce((sum, n) => sum + n) / numbers.length;
+
+    if (numbers.length === 0) return 0;
+
+    return numbers.reduce(
+        (sum, n) => sum + n, 0
+    ) / numbers.length;
 }
 
 // Bug 6
 function removeId(list, id) {
-    return list.filter(item => item.id = id);
+    return list.filter(item => item.id !== id);
 }
 
 // Bug 7
