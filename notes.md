@@ -53,3 +53,18 @@ The first defence was validating saved records before using them. The second def
 3. Why is validating on the client alone never enough?
 
 Client-side validation can be bypassed or modified by users. A real application must also validate information on the server before trusting or saving it.
+
+## Bug log (Task 7)
+
+| # | Symptom | Cause | Fix |
+|---|---|---|---|
+| 1 | double(4) returned undefined | Arrow function had no return statement | Added return by using an expression body |
+| 2 | Numbers were sorted incorrectly | Default sort compared numbers as text | Added numeric comparison |
+| 3 | 50% was not counted as pass | Used > instead of >= | Changed to >= |
+| 4 | Total calculation returned an incorrect result | Loop accessed one index beyond the array | Changed <= to < |
+| 5 | Average of an empty array caused an error | reduce had no initial value | Added empty-array check and initial value 0 |
+| 6 | Wrong record was kept | Used assignment instead of comparison | Used !== |
+| 7 | Function did not return names | forEach returns undefined | Used map |
+| 8 | Original object was modified | Copied the object reference | Used spread operator |
+| 9 | Invalid JSON crashed the function | JSON.parse was not protected | Added try/catch |
+| 10 | CIT3315 was accepted | Regex did not check the full string | Added ^ and $ |
