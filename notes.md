@@ -13,10 +13,25 @@
 playground.js:2 Uncaught ReferenceError: Cannot access 'isPass' before initialization
 ## this section
 An arrow function does not have its own (this.) It inherits this from its surrounding scope so (this.label) does not refer to the broken object. A short method should be used instead so that this refers to the object.
+
 ## Objects and JSON (Task 2)
- 
+
 1. G2 and G3 look similar. Why did only G3 change the original object?
+
+G2 created a separate copy using the spread operator, so changing the copy did not affect the original. G3 only created another reference to the same object, so the original value also changed.
+
 2. Why is F2 undefined, and how would you fix it?
-3. When is ?? better than || ?
+
+F2 is undefined because arrow functions do not have their own this. I would fix it by writing read as a normal object method.
+
+3. When is ?? better than ||?
+
+The nullish coalescing operator is better when zero or an empty string is a valid value. It only uses the default when the value is null or undefined.
+
 4. Which error name did JSON.parse produce for single-quoted text?
+
+It produced a SyntaxError because valid JSON requires double quotes around property names and strings.
+
 5. localStorage can only keep text. How do JSON.stringify and JSON.parse solve this?
+
+JSON.stringify converts an object or array into text so it can be saved. JSON.parse converts that saved text back into JavaScript data.
