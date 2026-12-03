@@ -35,3 +35,7 @@ It produced a SyntaxError because valid JSON requires double quotes around prope
 5. localStorage can only keep text. How do JSON.stringify and JSON.parse solve this?
 
 JSON.stringify converts an object or array into text so it can be saved. JSON.parse converts that saved text back into JavaScript data.
+
+## Validation
+
+The ^ and $ symbols are important because they make sure the complete course code matches the required pattern. Without these anchors, JavaScript can accept a valid pattern even when extra characters are present before or after it.
