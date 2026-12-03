@@ -83,3 +83,26 @@ show("N5 all have a date",
 
 show("N6 all above 50%",
     sampleData.every(r => pct(r) >= 50));
+    // ---------- O. sort ----------
+
+const byPercent = [...sampleData].sort(
+    (a, b) => pct(b) - pct(a)
+);
+
+show("O1 top three",
+    byPercent.slice(0, 3).map(
+        r => `${r.course} ${r.type} ${pct(r)}%`
+    ));
+
+const byDate = [...sampleData].sort(
+    (a, b) => a.date.localeCompare(b.date)
+);
+
+show("O2 earliest", byDate[0].date);
+
+show("O3 original first id still", sampleData[0].id);
+
+show("O4 default sort of numbers", [10, 9, 100, 1].sort());
+
+show("O5 numeric sort",
+    [10, 9, 100, 1].sort((a, b) => a - b));
